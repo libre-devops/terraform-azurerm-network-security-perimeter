@@ -41,7 +41,7 @@ from the `ids` output as a diagnostic target. The resource group is passed by id
 ```hcl
 module "nsp" {
   source  = "libre-devops/network-security-perimeter/azurerm"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   resource_group_id = module.rg.ids["rg-ldo-uks-prd-001"]
   location          = "uksouth"
@@ -114,15 +114,15 @@ The Requirements, Providers, Inputs, Outputs, and Resources below are generated 
 ## Requirements
 
 | Name | Version |
-|------|---------|
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.9.0, < 2.0.0 |
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | >= 4.0.0, < 5.0.0 |
+| ---- | ------- |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.17.0, < 2.0.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | >= 5.0.0, < 6.0.0 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | >= 4.0.0, < 5.0.0 |
+| ---- | ------- |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | >= 5.0.0, < 6.0.0 |
 
 ## Modules
 
@@ -131,7 +131,7 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [azurerm_network_security_perimeter.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/network_security_perimeter) | resource |
 | [azurerm_network_security_perimeter_access_rule.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/network_security_perimeter_access_rule) | resource |
 | [azurerm_network_security_perimeter_association.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/network_security_perimeter_association) | resource |
@@ -140,7 +140,7 @@ No modules.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_location"></a> [location](#input\_location) | Azure region for the network security perimeters. | `string` | n/a | yes |
 | <a name="input_network_security_perimeters"></a> [network\_security\_perimeters](#input\_network\_security\_perimeters) | Network security perimeters to create, keyed by perimeter name. Each perimeter has profiles (keyed<br/>by name); each profile has access\_rules and associations (both keyed by name).<br/><br/>access\_rules: direction is Inbound or Outbound; give at least one selector: address\_prefixes,<br/>subscription\_ids, service\_tags (Inbound), or fqdns (Outbound).<br/><br/>associations: bring a PaaS resource (by resource\_id) inside the perimeter. access\_mode defaults to<br/>Learning (observe, do not block) for safe onboarding; set Enforced once your access rules are<br/>validated, or Audit to log denials without blocking. Give the associated resource a managed<br/>identity: intra-perimeter communication is only authenticated via managed identity, so Azure warns<br/>(MissingIdentityConfiguration) on associated resources that do not have one. | <pre>map(object({<br/>    profiles = optional(map(object({<br/>      access_rules = optional(map(object({<br/>        direction        = string<br/>        address_prefixes = optional(list(string))<br/>        fqdns            = optional(list(string))<br/>        service_tags     = optional(list(string))<br/>        subscription_ids = optional(list(string))<br/>      })), {})<br/>      associations = optional(map(object({<br/>        resource_id = string<br/>        access_mode = optional(string, "Learning")<br/>      })), {})<br/>    })), {})<br/>  }))</pre> | `{}` | no |
 | <a name="input_resource_group_id"></a> [resource\_group\_id](#input\_resource\_group\_id) | Resource id of the resource group to create the perimeters in. The name and subscription are parsed from it (pass the rg module's ids output). | `string` | n/a | yes |
@@ -149,7 +149,7 @@ No modules.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_access_rule_ids"></a> [access\_rule\_ids](#output\_access\_rule\_ids) | Map of "<perimeter>\|<profile>\|<rule>" to the access rule id. |
 | <a name="output_association_ids"></a> [association\_ids](#output\_association\_ids) | Map of "<perimeter>\|<profile>\|<association>" to the association id. |
 | <a name="output_ids"></a> [ids](#output\_ids) | Map of perimeter name to its resource id (pass to the diagnostic-settings module to ship perimeter logs). |

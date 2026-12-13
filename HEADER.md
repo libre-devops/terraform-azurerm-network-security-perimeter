@@ -41,7 +41,7 @@ from the `ids` output as a diagnostic target. The resource group is passed by id
 ```hcl
 module "nsp" {
   source  = "libre-devops/network-security-perimeter/azurerm"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   resource_group_id = module.rg.ids["rg-ldo-uks-prd-001"]
   location          = "uksouth"
